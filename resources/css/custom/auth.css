@@ -1,0 +1,33 @@
+/* Tampilan halaman autentikasi. */
+
+.input-group:focus-within .input-group-text,
+.input-group:focus-within .form-control {
+    border-color: #86b7fe;
+}
+
+.input-group-text {
+    color: #adb5bd;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #dee2e6;
+}
+
+.form-control::placeholder {
+    color: #adb5bd;
+}
+
+/* Sembunyikan tombol bawaan peramban agar hanya ada satu tombol untuk melihat kata sandi. */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input::-ms-reveal,
+input::-ms-clear,
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

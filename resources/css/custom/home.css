@@ -1,0 +1,39 @@
+.accordion-button:not(.collapsed) {
+    color: var(--bs-primary) !important;
+    background-color: white !important;
+    box-shadow: none !important;
+}
+
+.accordion-button::after {
+    background-size: 1rem;
+}
+
+.car-card {
+    transition: all 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Efek sorot pada tombol utama beranda. */
+.btn-hero-primary {
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.btn-hero-primary:hover {
+    background-color: #0a58ca !important;
+    border-color: #0a58ca !important;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3) !important;
+}
+
+.btn-hero-outline {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+.btn-hero-outline:hover {
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #1a1d20 !important;
+}

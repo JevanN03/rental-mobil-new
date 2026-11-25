@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Jalankan perubahan pada migrasi ini.
+     */
+    public function up(): void
+    {
+        Schema::table('orders', function (Blueprint $table) {
+            $table->string('snap_token_dp')->nullable()->after('payment_status');
+            $table->string('snap_token_rest')->nullable()->after('snap_token_dp');
+        });
+    }
+
+    /**
+     * Batalkan perubahan pada migrasi ini.
+     */
+    public function down(): void
+    {
+        Schema::table('orders', function (Blueprint $table) {
+            $table->dropColumn(['snap_token_dp', 'snap_token_rest']);
+        });
+    }
+};

@@ -1,0 +1,17 @@
+.order-history-reference {
+    flex: 1 1 14rem;
+    min-width: 0;
+}
+
+/* Izinkan label status dan perpanjangan membungkus agar tidak menutupi tombol di sebelahnya. */
+.order-history-card .badge {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.order-history-card .btn {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

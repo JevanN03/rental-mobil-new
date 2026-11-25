@@ -1,0 +1,10 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+@import 'custom/common.css';
+@import 'custom/layout.css';
+@import 'custom/admin_layout.css';
+@import 'custom/home.css';
+@import 'custom/terms.css';
+@import 'custom/cars.css';
+@import 'custom/auth.css';
+@import 'custom/order-history.css';
