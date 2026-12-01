@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -50,14 +51,20 @@ return new class extends Migration
                     ->update(['car_conditions.car_id' => DB::raw('orders.car_id')]);
             }
 
-            // Hapus kunci asing, indeks unik, dan kolom order_id.
-            Schema::table('car_conditions', function (Blueprint $table) {
-                try {
-                    $table->dropUnique(['order_id']);
-                } catch (\Exception $e) {}
-                try {
+            // Hapus kunci asing terlebih dahulu sebelum indeks unik dan kolom order_id.
+            try {
+                Schema::table('car_conditions', function (Blueprint $table) {
                     $table->dropForeign(['order_id']);
-                } catch (\Exception $e) {}
+                });
+            } catch (\Throwable $e) {}
+
+            try {
+                Schema::table('car_conditions', function (Blueprint $table) {
+                    $table->dropUnique(['order_id']);
+                });
+            } catch (\Throwable $e) {}
+
+            Schema::table('car_conditions', function (Blueprint $table) {
                 $table->dropColumn('order_id');
             });
         }

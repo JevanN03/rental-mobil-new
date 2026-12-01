@@ -85,7 +85,7 @@ class DashboardController extends Controller
             ->get();
 
         // 5. Ketersediaan armada saat ini
-        $carsStatus = Car::orderByRaw("FIELD(status, 'available', 'rented', 'maintenance', 'booked')")->get();
+        $carsStatus = Car::orderByRaw("CASE status WHEN 'available' THEN 1 WHEN 'rented' THEN 2 WHEN 'maintenance' THEN 3 WHEN 'booked' THEN 4 ELSE 5 END")->get();
 
         return view('admin.dashboard', compact(
             'totalOrdersToday',

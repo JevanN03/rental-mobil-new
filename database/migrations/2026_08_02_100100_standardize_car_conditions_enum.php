@@ -18,7 +18,7 @@ return new class extends Migration
         DB::statement("UPDATE car_conditions SET engine_condition = 'ada_catatan' WHERE engine_condition NOT IN ('baik')");
 
         // Batasi pilihan nilai setelah data lama selesai disesuaikan.
-        if (DB::getDriverName() !== 'sqlite') {
+        if (in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
             DB::statement("ALTER TABLE car_conditions MODIFY exterior_condition ENUM('baik', 'ada_catatan') NOT NULL DEFAULT 'baik'");
             DB::statement("ALTER TABLE car_conditions MODIFY interior_condition ENUM('baik', 'ada_catatan') NOT NULL DEFAULT 'baik'");
             DB::statement("ALTER TABLE car_conditions MODIFY tire_condition ENUM('baik', 'ada_catatan') NOT NULL DEFAULT 'baik'");
@@ -31,7 +31,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        if (DB::getDriverName() !== 'sqlite') {
+        if (in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
             DB::statement("ALTER TABLE car_conditions MODIFY exterior_condition ENUM('baik', 'lecet_ringan', 'rusak') NOT NULL DEFAULT 'baik'");
             DB::statement("ALTER TABLE car_conditions MODIFY interior_condition ENUM('baik', 'kotor_ringan', 'rusak') NOT NULL DEFAULT 'baik'");
             DB::statement("ALTER TABLE car_conditions MODIFY tire_condition ENUM('baik', 'aus_ringan', 'perlu_ganti') NOT NULL DEFAULT 'baik'");

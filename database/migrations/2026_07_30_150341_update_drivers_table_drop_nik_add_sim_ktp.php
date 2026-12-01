@@ -12,11 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         if (Schema::hasColumn('drivers', 'nik')) {
-            try {
-                \Illuminate\Support\Facades\DB::statement('DROP INDEX IF EXISTS drivers_license_number_unique');
-                \Illuminate\Support\Facades\DB::statement('DROP INDEX IF EXISTS drivers_nik_unique');
-            } catch (\Throwable $e) {
-                // Lanjutkan jika operasi ini tidak diperlukan pada skema yang ada.
+            foreach (['drivers_license_number_unique', 'drivers_nik_unique'] as $indexName) {
+                try {
+                    Schema::table('drivers', function (Blueprint $table) use ($indexName) {
+                        $table->dropUnique($indexName);
+                    });
+                } catch (\Throwable $e) {
+                    // Lanjutkan jika operasi ini tidak diperlukan pada skema yang ada.
+                }
             }
 
             Schema::table('drivers', function (Blueprint $table) {
