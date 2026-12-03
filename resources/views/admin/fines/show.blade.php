@@ -5,9 +5,9 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h1 class="h3 mb-0 text-gray-800">Detail Denda</h1>
-            <a href="{{ route('admin.fines.index') }}" class="btn btn-secondary shadow-sm">
+            <a href="{{ route('admin.fines.index') }}" class="btn btn-secondary shadow-sm text-nowrap">
                 <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar Denda
             </a>
         </div>
@@ -30,29 +30,29 @@
             {{-- Detail Denda --}}
             <div class="col-lg-6 mb-4">
                 <div class="card shadow rounded-3 h-100">
-                    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+                    <div class="card-header py-3 bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <h6 class="m-0 font-weight-bold text-primary"><i class="bi bi-info-circle me-2"></i>Informasi Denda</h6>
-                        <a href="{{ route('admin.fines.edit', $fine) }}" class="btn btn-primary btn-sm">
+                        <a href="{{ route('admin.fines.edit', $fine) }}" class="btn btn-primary btn-sm text-nowrap">
                             <i class="bi bi-pencil me-1"></i> Edit Denda
                         </a>
                     </div>
                     <div class="card-body">
                         <table class="table table-borderless table-sm mb-0">
                             <tr>
-                                <th style="width: 35%;" class="text-muted">ID Penyewaan</th>
-                                <td class="fw-bold">#ORD-{{ str_pad($fine->order->id ?? 0, 4, '0', STR_PAD_LEFT) }}</td>
+                                <th style="width: 38%;" class="text-muted">ID Penyewaan</th>
+                                <td class="fw-bold text-break">#ORD-{{ str_pad($fine->order->id ?? 0, 4, '0', STR_PAD_LEFT) }}</td>
                             </tr>
                             <tr>
                                 <th class="text-muted">Nama Penyewa</th>
-                                <td>{{ $fine->order->user->name ?? '-' }} ({{ $fine->order->user->phone ?? '-' }})</td>
+                                <td class="text-break">{{ $fine->order->user->name ?? '-' }} ({{ $fine->order->user->phone ?? '-' }})</td>
                             </tr>
                             <tr>
                                 <th class="text-muted">Kendaraan</th>
-                                <td>{{ $fine->order->car->name ?? '-' }} ({{ $fine->order->car->plate_number ?? '-' }})</td>
+                                <td class="text-break">{{ $fine->order->car->name ?? '-' }} ({{ $fine->order->car->plate_number ?? '-' }})</td>
                             </tr>
                             <tr>
                                 <th class="text-muted">Jenis Denda</th>
-                                <td><span class="badge bg-info text-dark">{{ $fine->type_label }}</span></td>
+                                <td><span class="badge bg-info text-dark text-wrap text-start">{{ $fine->type_label }}</span></td>
                             </tr>
                             @if($fine->type === 'keterlambatan' && $fine->delay_hours)
                             <tr>

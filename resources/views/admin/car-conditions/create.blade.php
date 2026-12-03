@@ -5,9 +5,9 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h1 class="h3 mb-0 text-gray-800">Kondisi Awal Mobil — {{ $car->name }}</h1>
-            <a href="{{ route('admin.cars.index') }}" class="btn btn-secondary"><i class="bi bi-arrow-left me-1"></i> Kembali</a>
+            <a href="{{ route('admin.cars.index') }}" class="btn btn-secondary text-nowrap"><i class="bi bi-arrow-left me-1"></i> Kembali</a>
         </div>
 
         @if ($errors->any())
@@ -28,7 +28,7 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-3">
+                    <div class="col-md-3 mb-3 mb-md-0">
                         @if ($car->image_path)
                             <img src="{{ asset($car->image_path) }}" class="img-fluid rounded shadow-sm" alt="{{ $car->name }}">
                         @else
@@ -100,7 +100,7 @@
                         @foreach($categories as $catKey => $catData)
                         <div class="col-12">
                             <div class="card border rounded-3 shadow-sm">
-                                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                <div class="card-header bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
                                     <h6 class="fw-bold mb-0">
                                         <i class="bi {{ $catData['icon'] }} me-2 text-primary"></i> Foto Kategori {{ $catData['label'] }}
                                     </h6>

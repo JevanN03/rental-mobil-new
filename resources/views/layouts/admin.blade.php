@@ -26,18 +26,67 @@
     <div id="app">
         <nav class="navbar navbar-expand-md navbar-dark shadow-sm" style="background-color: var(--bs-primary);">
             <div class="container-fluid">
-                <a class="navbar-brand d-flex align-items-center" href="{{ url('/admin') }}">
-                    <img src="{{ asset('images/logo_sentosa.png') }}" alt="Bali Sentosa Rent Car" class="me-2" style="height: 35px; width: auto;">
-                    <span>Bali Sentosa Rent Car - Admin</span>
+                <a class="navbar-brand d-flex align-items-center me-2" href="{{ url('/admin') }}" style="font-size: clamp(0.92rem, 3.6vw, 1.25rem);">
+                    <img src="{{ asset('images/logo_sentosa.png') }}" alt="Bali Sentosa Rent Car" class="me-2 flex-shrink-0" style="height: 32px; width: auto;">
+                    <span class="fw-semibold">Bali Sentosa Rent Car - Admin</span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
+                <button class="navbar-toggler border-white border-opacity-50 px-2 py-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <!-- Navigasi sebelah kiri -->
-                    <ul class="navbar-nav me-auto">
+                    <!-- Menu navigasi admin pada layar kecil -->
+                    @auth
+                    @if(Auth::user()->role === 'admin')
+                    <ul class="navbar-nav me-auto d-md-none mt-2 pt-2 mb-2 pb-2 border-top border-bottom border-white border-opacity-25">
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin') ? 'active fw-bold text-white' : '' }}" href="{{ url('/admin') }}">
+                                <i class="bi bi-speedometer2 me-2"></i>Beranda
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin/orders*') ? 'active fw-bold text-white' : '' }}" href="{{ url('/admin/orders') }}">
+                                <i class="bi bi-bag-check me-2"></i>Penyewaan
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin/cars*') ? 'active fw-bold text-white' : '' }}" href="{{ url('/admin/cars') }}">
+                                <i class="bi bi-car-front me-2"></i>Data Mobil
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin/drivers*') ? 'active fw-bold text-white' : '' }}" href="{{ url('/admin/drivers') }}">
+                                <i class="bi bi-person-vcard me-2"></i>Data Sopir
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin/customers*') ? 'active fw-bold text-white' : '' }}" href="{{ url('/admin/customers') }}">
+                                <i class="bi bi-people me-2"></i>Data Penyewa
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin/fines*') ? 'active fw-bold text-white' : '' }}" href="{{ url('/admin/fines') }}">
+                                <i class="bi bi-exclamation-triangle me-2"></i>Denda
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin/testimonials*') ? 'active fw-bold text-white' : '' }}" href="{{ route('admin.testimonials.index') }}">
+                                <i class="bi bi-chat-quote me-2"></i>Testimoni
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin/reports*') ? 'active fw-bold text-white' : '' }}" href="{{ route('admin.reports.index') }}">
+                                <i class="bi bi-file-earmark-text me-2"></i>Laporan
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin/admins*') ? 'active fw-bold text-white' : '' }}" href="{{ url('/admin/admins') }}">
+                                <i class="bi bi-shield-lock me-2"></i>Akun Admin
+                            </a>
+                        </li>
                     </ul>
+                    @endif
+                    @endauth
 
                     <!-- Navigasi sebelah kanan -->
                     <ul class="navbar-nav ms-auto">
@@ -77,7 +126,7 @@
                 <!-- Panel navigasi samping -->
                 @auth
                 @if(Auth::user()->role === 'admin')
-                <div class="col-md-3 col-lg-2 p-0 admin-sidebar">
+                <div class="col-md-3 col-lg-2 p-0 admin-sidebar d-none d-md-block">
                     <div class="p-3">
                         <ul class="nav flex-column">
                             <li class="nav-item">
@@ -130,16 +179,16 @@
                     </div>
                 </div>
                 <!-- Konten utama -->
-                <div class="col-md-9 col-lg-10 p-4">
+                <div class="col-md-9 col-lg-10 p-3 p-md-4">
                     @yield('content')
                 </div>
                 @else
-                <div class="col-md-12 p-4">
+                <div class="col-md-12 p-3 p-md-4">
                     @yield('content')
                 </div>
                 @endif
                 @else
-                <div class="col-md-12 p-4">
+                <div class="col-md-12 p-3 p-md-4">
                     @yield('content')
                 </div>
                 @endauth

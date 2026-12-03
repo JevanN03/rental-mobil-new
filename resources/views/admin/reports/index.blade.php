@@ -75,7 +75,7 @@
         {{-- Tampilkan tabel atau pemberitahuan jika data kosong. --}}
         @if($startDate && $endDate)
         <div class="card shadow mb-4">
-            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <div class="card-header py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <h6 class="m-0 font-weight-bold text-dark">
                     @if($reportType === 'orders') Laporan Detail Penyewaan & Transaksi
                     @elseif($reportType === 'revenue') Laporan Pendapatan & Rincian Keuangan
@@ -218,7 +218,7 @@
                         @endif
                     </table>
 
-                    <div class="p-3 bg-light rounded border d-flex justify-content-between align-items-center">
+                    <div class="p-3 bg-light rounded border d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <span class="fs-6 fw-bold">TOTAL PENDAPATAN KOTOR KESELURUHAN:</span>
                         <span class="fs-4 fw-bold text-success">Rp {{ number_format($summary['total_gross_revenue'], 0, ',', '.') }}</span>
                     </div>

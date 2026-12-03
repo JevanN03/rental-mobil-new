@@ -72,7 +72,7 @@
                 <h2 class="fw-bold mb-2" style="color: #1a1d20;">Kendaraan Pilihan</h2>
                 <p class="text-muted mb-0">Pilih dari berbagai mobil kami yang siap disewakan kepada Anda.</p>
             </div>
-            <a href="{{ route('cars.index') }}" class="btn btn-link text-primary text-decoration-none fw-bold p-0">Lihat Semua Mobil <i class="bi bi-arrow-right ms-1"></i></a>
+            <a href="{{ route('cars.index') }}" class="btn btn-link text-primary text-decoration-none fw-bold p-0 d-none d-md-inline-flex align-items-center text-nowrap ms-3 flex-shrink-0">Lihat Semua Mobil <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
 
         <div class="row g-4">
@@ -145,6 +145,10 @@
                     <h5 class="text-muted">Belum ada mobil yang tersedia.</h5>
                 </div>
             @endforelse
+        </div>
+
+        <div class="text-center mt-2 d-md-none">
+            <a href="{{ route('cars.index') }}" class="btn btn-link text-primary text-decoration-none fw-bold p-0 d-inline-flex align-items-center text-nowrap">Lihat Semua Mobil <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
     </div>
 </section>

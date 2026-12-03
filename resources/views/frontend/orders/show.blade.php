@@ -4,18 +4,18 @@
 
 @section('content')
 <div class="container py-5">
-    <div class="mb-4 d-flex justify-content-between align-items-center">
+    <div class="mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <h3 class="fw-bold mb-0" style="color: var(--bs-primary);">Detail Penyewaan</h3>
-        <a href="{{ route('orders.index') }}" class="btn btn-secondary text-white btn-sm rounded-3"><i class="bi bi-arrow-left me-1"></i> Kembali ke Riwayat</a>
+        <a href="{{ route('orders.index') }}" class="btn btn-secondary text-white btn-sm rounded-3 text-nowrap"><i class="bi bi-arrow-left me-1"></i> Kembali ke Riwayat</a>
     </div>
 
     <div class="row">
         <div class="col-lg-8 mb-4">
             <div class="card border border-light-subtle shadow-sm rounded-3 mb-4 bg-white">
                 <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                         <span class="text-muted small">ID Penyewaan: <strong class="text-dark">#ORD-{{ str_pad($order->id, 4, '0', STR_PAD_LEFT) }}</strong></span>
-                        <span class="text-muted small"><i class="bi bi-calendar3 me-1"></i> <span class="local-datetime" data-utc="{{ $order->created_at->toIso8601String() }}">{{ $order->created_at->format('d M Y, H:i') }}</span></span>
+                        <span class="text-muted small text-nowrap"><i class="bi bi-calendar3 me-1"></i> <span class="local-datetime" data-utc="{{ $order->created_at->toIso8601String() }}">{{ $order->created_at->format('d M Y, H:i') }}</span></span>
                     </div>
                     
                     @php
@@ -27,14 +27,14 @@
 
                     @if($order->extended_from_order_id)
                     <div class="mt-2 text-start">
-                        <a href="{{ route('orders.show', $order->extended_from_order_id) }}" class="badge bg-info text-dark px-3 py-2 rounded-2 text-decoration-none shadow-sm"><i class="bi bi-clock-history me-1"></i> Perpanjangan dari #ORD-{{ str_pad($order->extended_from_order_id, 4, '0', STR_PAD_LEFT) }}</a>
+                        <a href="{{ route('orders.show', $order->extended_from_order_id) }}" class="badge bg-info text-dark px-3 py-2 rounded-2 text-decoration-none shadow-sm text-wrap text-start mw-100"><i class="bi bi-clock-history me-1"></i> Perpanjangan dari #ORD-{{ str_pad($order->extended_from_order_id, 4, '0', STR_PAD_LEFT) }}</a>
                     </div>
                     @endif
 
                     @if($order->status === 'completed_extended' && $order->extensions->isNotEmpty())
                         @php $extOrder = $order->extensions->first(); @endphp
                         <div class="mt-2 text-start">
-                            <a href="{{ route('orders.show', $extOrder->id) }}" class="badge bg-info text-dark px-3 py-2 rounded-2 text-decoration-none shadow-sm"><i class="bi bi-arrow-right-short me-1"></i> Diperpanjang ke #ORD-{{ str_pad($extOrder->id, 4, '0', STR_PAD_LEFT) }}</a>
+                            <a href="{{ route('orders.show', $extOrder->id) }}" class="badge bg-info text-dark px-3 py-2 rounded-2 text-decoration-none shadow-sm text-wrap text-start mw-100"><i class="bi bi-arrow-right-short me-1"></i> Diperpanjang ke #ORD-{{ str_pad($extOrder->id, 4, '0', STR_PAD_LEFT) }}</a>
                         </div>
                     @endif
 
@@ -53,9 +53,9 @@
                         </div>
                         <div class="col-md-7">
                             <h4 class="fw-bold mb-2">{{ $order->car->name }}</h4>
-                            <div class="mb-3">
-                                <span class="badge bg-light text-dark border me-2"><i class="bi bi-people me-1"></i> {{ $order->car->capacity }} Kursi</span>
-                                <span class="badge bg-light text-dark border me-2"><i class="bi bi-gear me-1"></i> {{ $order->car->transmission == 'AT' ? 'Otomatis' : 'Manual' }}</span>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-light text-dark border"><i class="bi bi-people me-1"></i> {{ $order->car->capacity }} Kursi</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-gear me-1"></i> {{ $order->car->transmission == 'AT' ? 'Otomatis' : 'Manual' }}</span>
                                 <span class="badge bg-light text-dark border"><i class="bi bi-fuel-pump me-1"></i> {{ $order->car->fuel_type }}</span>
                             </div>
                             <div class="row mb-3">
@@ -115,11 +115,11 @@
                         </div>
                         <div class="col-md-6">
                             <span class="text-muted small d-block">Email</span>
-                            <strong>{{ $order->user->email }}</strong>
+                            <strong class="text-break">{{ $order->user->email }}</strong>
                         </div>
                         <div class="col-md-6">
                             <span class="text-muted small d-block">No. Telepon / WhatsApp</span>
-                            <strong>{{ $order->user->phone ?? '-' }}</strong>
+                            <strong class="text-break">{{ $order->user->phone ?? '-' }}</strong>
                         </div>
                         <div class="col-md-6">
                             <span class="text-muted small d-block">Tanggal Lahir / Usia</span>
@@ -130,7 +130,7 @@
                         </div>
                         <div class="col-12">
                             <span class="text-muted small d-block">Alamat Lengkap</span>
-                            <strong>{{ $order->address ?? $order->user->address ?? '-' }}</strong>
+                            <strong class="text-break">{{ $order->address ?? $order->user->address ?? '-' }}</strong>
                         </div>
                         @if($order->identity_doc_path)
                         <div class="col-12">
@@ -164,14 +164,14 @@
 
             {{-- Kondisi mobil --}}
             @if($order->carCondition)
-            <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card border border-light-subtle shadow-sm rounded-3 mb-4 bg-white">
                 <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h5 class="fw-bold mb-0"><i class="bi bi-clipboard-check me-2 text-primary"></i>Kondisi Awal Mobil</h5>
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-2">
+                        <h5 class="fw-bold mb-0 d-flex align-items-center"><i class="bi bi-clipboard-check me-2 text-primary"></i><span>Kondisi Awal Mobil</span></h5>
                         @if($order->car_condition_confirmed)
-                            <span class="badge bg-success px-3 py-2 rounded-pill"><i class="bi bi-check-circle me-1"></i> Dikonfirmasi</span>
+                            <span class="badge bg-success px-3 py-2 rounded-2 d-inline-flex align-items-center flex-shrink-0"><i class="bi bi-check-circle me-1"></i> Dikonfirmasi</span>
                         @else
-                            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"><i class="bi bi-hourglass-split me-1"></i> Belum Dikonfirmasi</span>
+                            <span class="badge bg-warning text-dark px-3 py-2 rounded-2 d-inline-flex align-items-center flex-shrink-0"><i class="bi bi-hourglass-split me-1"></i> Belum Dikonfirmasi</span>
                         @endif
                     </div>
                     <hr class="mt-3 mb-0 border-light">
@@ -301,23 +301,23 @@
             <!-- Rincian denda -->
             <div class="card border border-light-subtle shadow-sm rounded-3 mb-4 border-start border-4 border-danger bg-white">
                 <div class="card-body p-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex flex-column flex-sm-row flex-lg-column flex-xl-row justify-content-between align-items-start align-items-sm-center align-items-lg-start align-items-xl-center gap-2 mb-3">
                         <h6 class="fw-bold text-danger mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Denda Penyewaan</h6>
-                        <a href="{{ route('fines.index') }}" class="btn btn-danger btn-sm rounded-3 px-3">Lihat Halaman Denda</a>
+                        <a href="{{ route('fines.index') }}" class="btn btn-danger btn-sm rounded-3 px-3 text-nowrap">Lihat Halaman Denda</a>
                     </div>
                     @foreach($order->fines as $fine)
                         <div class="p-3 bg-light rounded-3 mb-2">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="badge bg-info text-dark rounded-2">{{ $fine->type_label }}</span>
-                                <span class="fw-bold text-danger">Rp {{ number_format($fine->amount, 0, ',', '.') }}</span>
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                                <span class="badge bg-info text-dark rounded-2 text-wrap text-start mw-100">{{ $fine->type_label }}</span>
+                                <span class="fw-bold text-danger text-nowrap">Rp {{ number_format($fine->amount, 0, ',', '.') }}</span>
                             </div>
                             @if($fine->description)
-                                <div class="small text-muted mb-2">{{ $fine->description }}</div>
+                                <div class="small text-muted mb-2 text-break">{{ $fine->description }}</div>
                             @endif
-                            <div class="d-flex justify-content-between align-items-center mt-2 small border-top pt-2">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 small border-top pt-2">
                                 <span class="text-muted">Status Pembayaran: <strong class="{{ $fine->status === 'paid' ? 'text-success' : 'text-danger' }}">{{ $fine->status === 'paid' ? 'Lunas' : 'Belum Dibayar' }}</strong></span>
                                 @if($fine->proof_image_url)
-                                    <a href="{{ $fine->proof_image_url }}" target="_blank" class="text-primary text-decoration-none fw-semibold"><i class="bi bi-image me-1"></i>Foto Bukti</a>
+                                    <a href="{{ $fine->proof_image_url }}" target="_blank" class="text-primary text-decoration-none fw-semibold text-nowrap"><i class="bi bi-image me-1"></i>Foto Bukti</a>
                                 @endif
                             </div>
                         </div>
@@ -330,32 +330,32 @@
             <div class="card border border-light-subtle shadow-sm rounded-3 bg-white">
                 <div class="card-body p-4">
                     <h6 class="fw-bold mb-3">Status Penyewaan</h6>
-                    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+                    <div class="d-flex flex-column flex-sm-row flex-lg-column flex-xl-row align-items-start align-items-sm-center align-items-lg-start align-items-xl-center justify-content-between gap-2 mb-3 border-bottom pb-3">
                         <span class="text-muted small">Status Pembayaran</span>
                         @if($order->payment_status == 'paid')
-                            <span class="badge bg-success px-3 py-2 rounded-2"><i class="bi bi-check-circle me-1"></i> Lunas</span>
+                            <span class="badge bg-success px-3 py-2 rounded-2 d-inline-flex align-items-center"><i class="bi bi-check-circle me-1"></i> Lunas</span>
                         @elseif($order->payment_status == 'partially_paid')
-                            <span class="badge bg-info text-dark px-3 py-2 rounded-2"><i class="bi bi-wallet me-1"></i> DP Terverifikasi</span>
+                            <span class="badge bg-info text-dark px-3 py-2 rounded-2 d-inline-flex align-items-center"><i class="bi bi-wallet me-1"></i> DP Terverifikasi</span>
                         @elseif(in_array($order->payment_status, ['dp_uploaded', 'rest_uploaded']))
-                            <span class="badge bg-info text-dark px-3 py-2 rounded-2"><i class="bi bi-hourglass-split me-1"></i> Menunggu Verifikasi</span>
+                            <span class="badge bg-info text-dark px-3 py-2 rounded-2 d-inline-flex align-items-center"><i class="bi bi-hourglass-split me-1"></i> Menunggu Verifikasi</span>
                         @elseif(in_array($order->payment_status, ['dp_rejected', 'rest_rejected']))
-                            <span class="badge bg-danger px-3 py-2 rounded-2"><i class="bi bi-x-circle me-1"></i> Bukti Ditolak</span>
+                            <span class="badge bg-danger px-3 py-2 rounded-2 d-inline-flex align-items-center"><i class="bi bi-x-circle me-1"></i> Bukti Ditolak</span>
                         @else
-                            <span class="badge bg-primary px-3 py-2 rounded-2"><i class="bi bi-clock me-1"></i> Menunggu Upload DP</span>
+                            <span class="badge bg-primary px-3 py-2 rounded-2 d-inline-flex align-items-center"><i class="bi bi-clock me-1"></i> Menunggu Upload DP</span>
                         @endif
                     </div>
-                    <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex flex-column flex-sm-row flex-lg-column flex-xl-row align-items-start align-items-sm-center align-items-lg-start align-items-xl-center justify-content-between gap-2">
                         <span class="text-muted small">Status Sewa</span>
                         @if($order->status == 'completed')
-                            <span class="badge bg-success text-white px-3 py-2 rounded-2 fw-bold">Selesai</span>
+                            <span class="badge bg-success text-white px-3 py-2 rounded-2 fw-bold d-inline-flex align-items-center">Selesai</span>
                         @elseif($order->status == 'completed_extended')
-                            <span class="badge bg-info text-dark px-3 py-2 rounded-2 fw-bold">Selesai (Diperpanjang)</span>
+                            <span class="badge bg-info text-dark px-3 py-2 rounded-2 fw-bold d-inline-flex align-items-center">Selesai (Diperpanjang)</span>
                         @elseif($order->status == 'active')
-                            <span class="badge bg-info text-dark px-3 py-2 rounded-2 fw-bold">Sedang Disewa</span>
+                            <span class="badge bg-info text-dark px-3 py-2 rounded-2 fw-bold d-inline-flex align-items-center">Sedang Disewa</span>
                         @elseif($order->status == 'cancelled')
-                            <span class="badge bg-danger text-white px-3 py-2 rounded-2 fw-bold">Batal</span>
+                            <span class="badge bg-danger text-white px-3 py-2 rounded-2 fw-bold d-inline-flex align-items-center">Batal</span>
                         @else
-                            <span class="badge bg-primary text-white px-3 py-2 rounded-2 fw-bold">Menunggu</span>
+                            <span class="badge bg-primary text-white px-3 py-2 rounded-2 fw-bold d-inline-flex align-items-center">Menunggu</span>
                         @endif
                     </div>
                     @if($order->status == 'active' && $order->extensions->isEmpty())

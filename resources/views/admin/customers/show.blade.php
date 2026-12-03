@@ -5,9 +5,9 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h1 class="h3 mb-0 text-gray-800">Detail Data Penyewa</h1>
-            <a href="{{ route('admin.customers.index') }}" class="btn btn-secondary shadow-sm">
+            <a href="{{ route('admin.customers.index') }}" class="btn btn-secondary shadow-sm text-nowrap">
                 <i class="bi bi-arrow-left me-1"></i> Kembali
             </a>
         </div>
@@ -21,23 +21,23 @@
                     <div class="card-body">
                         <div class="row mb-3">
                             <div class="col-sm-4 fw-bold">Nama</div>
-                            <div class="col-sm-8">: {{ $customer->name }}</div>
+                            <div class="col-sm-8 text-break"><span class="d-none d-sm-inline">: </span>{{ $customer->name }}</div>
                         </div>
                         <div class="row mb-3">
                             <div class="col-sm-4 fw-bold">Email</div>
-                            <div class="col-sm-8">: {{ $customer->email }}</div>
+                            <div class="col-sm-8 text-break"><span class="d-none d-sm-inline">: </span>{{ $customer->email }}</div>
                         </div>
                         <div class="row mb-3">
                             <div class="col-sm-4 fw-bold">No. HP</div>
-                            <div class="col-sm-8">: {{ $customer->phone ?: '-' }}</div>
+                            <div class="col-sm-8 text-break"><span class="d-none d-sm-inline">: </span>{{ $customer->phone ?: '-' }}</div>
                         </div>
                         <div class="row mb-3">
                             <div class="col-sm-4 fw-bold">Alamat</div>
-                            <div class="col-sm-8">: {{ $customer->address ?: '-' }}</div>
+                            <div class="col-sm-8 text-break"><span class="d-none d-sm-inline">: </span>{{ $customer->address ?: '-' }}</div>
                         </div>
                         <div class="row mb-3">
                             <div class="col-sm-4 fw-bold">Terdaftar</div>
-                            <div class="col-sm-8">: {{ $customer->created_at->format('d M Y, H:i') }}</div>
+                            <div class="col-sm-8"><span class="d-none d-sm-inline">: </span>{{ $customer->created_at->format('d M Y, H:i') }}</div>
                         </div>
                         <hr>
                         <a href="{{ route('admin.customers.edit', $customer) }}" class="btn btn-primary btn-sm">

@@ -5,11 +5,11 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h1 class="h3 mb-0 text-gray-800">Detail Kondisi Awal Mobil</h1>
-            <div class="d-flex gap-2">
-                <a href="{{ route('admin.car-conditions.edit', $car_condition->id) }}" class="btn btn-warning"><i class="bi bi-pencil me-1"></i> Edit</a>
-                <a href="{{ route('admin.cars.index') }}" class="btn btn-secondary"><i class="bi bi-arrow-left me-1"></i> Kembali</a>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('admin.car-conditions.edit', $car_condition->id) }}" class="btn btn-warning text-nowrap"><i class="bi bi-pencil me-1"></i> Edit</a>
+                <a href="{{ route('admin.cars.index') }}" class="btn btn-secondary text-nowrap"><i class="bi bi-arrow-left me-1"></i> Kembali</a>
             </div>
         </div>
 

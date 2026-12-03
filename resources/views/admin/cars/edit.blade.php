@@ -5,9 +5,9 @@
 @section('content')
 <div class="row justify-content-center">
     <div class="col-md-10">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h1 class="h3 mb-0 text-gray-800">Edit Data Mobil</h1>
-            <a href="{{ route('admin.cars.index') }}" class="btn btn-secondary shadow-sm">
+            <a href="{{ route('admin.cars.index') }}" class="btn btn-secondary shadow-sm text-nowrap">
                 <i class="bi bi-arrow-left me-1"></i> Kembali
             </a>
         </div>
@@ -31,7 +31,7 @@
                     </div>
 
                     <!-- Merek & Tahun Mobil -->
-                    <div class="row mb-3">
+                    <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label for="brand" class="form-label">Merek / Brand <span class="text-danger">*</span></label>
                             <input type="text" class="form-control @error('brand') is-invalid @enderror" id="brand" name="brand" value="{{ old('brand', $car->brand) }}" placeholder="Contoh: Toyota" required>
@@ -49,7 +49,7 @@
                     </div>
 
                     <!-- Jenis Mobil & Warna -->
-                    <div class="row mb-3">
+                    <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label for="type" class="form-label">Jenis Mobil <span class="text-danger">*</span></label>
                             <select class="form-select @error('type') is-invalid @enderror" id="type" name="type" required>
@@ -84,7 +84,7 @@
                     </div>
 
                     <!-- Transmisi & Bahan Bakar -->
-                    <div class="row mb-3">
+                    <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label for="transmission" class="form-label">Jenis Transmisi <span class="text-danger">*</span></label>
                             <select class="form-select @error('transmission') is-invalid @enderror" id="transmission" name="transmission" required>
@@ -119,7 +119,7 @@
                     </div>
 
                     <!-- Harga Sewa Per Hari & Per Jam -->
-                    <div class="row mb-3">
+                    <div class="row g-3 mb-3">
                         <div class="col-md-4">
                             <label for="price_per_day" class="form-label">Harga Sewa Per Hari (Rp) <span class="text-danger">*</span></label>
                             <div class="input-group">

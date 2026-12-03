@@ -5,13 +5,13 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h1 class="h3 mb-0 text-gray-800">Detail Data Sopir</h1>
-            <div class="d-flex gap-2">
-                <a href="{{ route('admin.drivers.edit', $driver) }}" class="btn btn-warning text-dark fw-bold shadow-sm">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('admin.drivers.edit', $driver) }}" class="btn btn-warning text-dark fw-bold shadow-sm text-nowrap">
                     <i class="bi bi-pencil-square me-1"></i> Edit
                 </a>
-                <a href="{{ route('admin.drivers.index') }}" class="btn btn-secondary shadow-sm">
+                <a href="{{ route('admin.drivers.index') }}" class="btn btn-secondary shadow-sm text-nowrap">
                     <i class="bi bi-arrow-left me-1"></i> Kembali
                 </a>
             </div>

@@ -1,7 +1,7 @@
 @if ($paginator->hasPages())
     <nav class="d-flex align-items-center justify-content-between w-100">
         <div class="d-flex justify-content-between flex-fill d-sm-none">
-            <ul class="pagination">
+            <ul class="pagination w-100 justify-content-between mb-0 gap-2">
                 {{-- Tautan halaman sebelumnya --}}
                 @if ($paginator->onFirstPage())
                     <li class="page-item disabled" aria-disabled="true">

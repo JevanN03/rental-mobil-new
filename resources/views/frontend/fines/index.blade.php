@@ -24,8 +24,8 @@
     @forelse ($fines as $fine)
         <div class="card border border-light-subtle shadow-sm rounded-3 mb-4 overflow-hidden bg-white">
             <div class="card-header bg-light border-bottom-0 py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="fw-bold text-dark">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="fw-bold text-dark text-nowrap">
                         <i class="bi bi-receipt me-1 text-primary"></i>Penyewaan #ORD-{{ str_pad($fine->order->id ?? 0, 4, '0', STR_PAD_LEFT) }}
                     </span>
                     <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-2 px-3 py-1 small">
@@ -81,13 +81,13 @@
                         <h6 class="fw-bold text-dark mb-3"><i class="bi bi-info-circle me-1 text-primary"></i>Rincian Denda</h6>
                         
                         <div class="row g-2 mb-3">
-                            <div class="col-6">
-                                <span class="text-muted small d-block">Jenis Denda</span>
-                                <span class="badge bg-info text-dark px-2 py-1 rounded-2">{{ $fine->type_label }}</span>
+                            <div class="{{ ($fine->type === 'keterlambatan' && $fine->delay_hours) ? 'col-12 col-sm-6 col-md-12 col-xl-6' : 'col-12' }}">
+                                <span class="text-muted small d-block mb-1">Jenis Denda</span>
+                                <span class="badge bg-info text-dark px-2 py-1 rounded-2 text-wrap text-start mw-100" style="line-height: 1.4;">{{ $fine->type_label }}</span>
                             </div>
                             @if($fine->type === 'keterlambatan' && $fine->delay_hours)
-                            <div class="col-6">
-                                <span class="text-muted small d-block">Durasi Keterlambatan</span>
+                            <div class="col-12 col-sm-6 col-md-12 col-xl-6">
+                                <span class="text-muted small d-block mb-1">Durasi Keterlambatan</span>
                                 <strong class="text-dark">{{ $fine->delay_hours }} jam</strong>
                             </div>
                             @endif
@@ -95,7 +95,7 @@
 
                         <div class="mb-3">
                             <span class="text-dark fw-semibold small d-block mb-1">Catatan / Deskripsi Penyebab Denda:</span>
-                            <div class="p-3 bg-light rounded-3 border-start border-3 border-primary small text-dark fw-medium">
+                            <div class="p-3 bg-light rounded-3 border-start border-3 border-primary small text-dark fw-medium text-break">
                                 {{ $fine->description ?? 'Tidak ada catatan deskripsi.' }}
                             </div>
                         </div>

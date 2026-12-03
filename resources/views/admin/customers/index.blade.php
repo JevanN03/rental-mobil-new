@@ -53,13 +53,15 @@
                                 <td>{{ $customer->address ?: '-' }}</td>
                                 <td>{{ $customer->created_at->format('d M Y') }}</td>
                                 <td>
-                                    <a href="{{ route('admin.customers.show', $customer) }}" class="btn btn-sm btn-primary text-white mb-1" title="Detail"><i class="bi bi-eye"></i></a>
-                                    <a href="{{ route('admin.customers.edit', $customer) }}" class="btn btn-sm btn-warning text-dark fw-bold mb-1" title="Edit"><i class="bi bi-pencil-square"></i></a>
-                                    <form action="{{ route('admin.customers.destroy', $customer) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus penyewa ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger text-white mb-1" title="Hapus"><i class="bi bi-trash"></i></button>
-                                    </form>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <a href="{{ route('admin.customers.show', $customer) }}" class="btn btn-sm btn-primary text-white" title="Detail"><i class="bi bi-eye"></i></a>
+                                        <a href="{{ route('admin.customers.edit', $customer) }}" class="btn btn-sm btn-warning text-dark fw-bold" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                                        <form action="{{ route('admin.customers.destroy', $customer) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus penyewa ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger text-white" title="Hapus"><i class="bi bi-trash"></i></button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                             @empty

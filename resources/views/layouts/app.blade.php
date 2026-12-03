@@ -70,7 +70,7 @@
                                 </li>
                             @endif
                         @else
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown mt-2 mt-lg-0">
                                 <a id="navbarDropdown" class="nav-link dropdown-toggle d-flex align-items-center bg-white text-primary rounded-3 px-3 py-2 ms-lg-2 fw-semibold shadow-sm" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre style="transition: all 0.3s ease;">
                                     <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 28px; height: 28px; font-size: 14px;">
                                         {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}

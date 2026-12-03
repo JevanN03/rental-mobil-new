@@ -5,9 +5,9 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h1 class="h3 mb-0 text-gray-800">Manajemen Sopir</h1>
-            <a href="{{ route('admin.drivers.create') }}" class="btn btn-primary shadow-sm">
+            <a href="{{ route('admin.drivers.create') }}" class="btn btn-primary shadow-sm text-nowrap">
                 <i class="bi bi-plus-circle me-1"></i> Tambah Sopir Baru
             </a>
         </div>
@@ -92,13 +92,15 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <a href="{{ route('admin.drivers.show', $driver) }}" class="btn btn-sm btn-primary text-white mb-1" title="Detail Sopir"><i class="bi bi-eye"></i></a>
-                                    <a href="{{ route('admin.drivers.edit', $driver) }}" class="btn btn-sm btn-warning text-dark fw-bold mb-1" title="Edit Sopir"><i class="bi bi-pencil-square"></i></a>
-                                    <form action="{{ route('admin.drivers.destroy', $driver) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus sopir ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger text-white mb-1" title="Hapus Sopir"><i class="bi bi-trash"></i></button>
-                                    </form>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <a href="{{ route('admin.drivers.show', $driver) }}" class="btn btn-sm btn-primary text-white" title="Detail Sopir"><i class="bi bi-eye"></i></a>
+                                        <a href="{{ route('admin.drivers.edit', $driver) }}" class="btn btn-sm btn-warning text-dark fw-bold" title="Edit Sopir"><i class="bi bi-pencil-square"></i></a>
+                                        <form action="{{ route('admin.drivers.destroy', $driver) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus sopir ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger text-white" title="Hapus Sopir"><i class="bi bi-trash"></i></button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                             @empty

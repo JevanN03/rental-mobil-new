@@ -24,7 +24,7 @@
             <div class="card border border-light-subtle shadow-sm rounded-3 overflow-hidden bg-white">
                 <div class="row g-0">
                     {{-- Panel petunjuk pembayaran --}}
-                    <div class="col-md-5 bg-light p-4 d-flex flex-column justify-content-between border-end">
+                    <div class="col-md-5 bg-light p-4 d-flex flex-column justify-content-between border-bottom border-md-bottom-0 border-end-md">
                         <div class="text-center">
                             <i class="bi bi-bank text-primary mb-3" style="font-size: 4rem;"></i>
                             <h4 class="fw-bold" style="color: var(--bs-primary);">Transfer Bank</h4>
@@ -80,43 +80,43 @@
                     
                     {{-- Panel rincian penyewaan --}}
                     <div class="col-md-7 p-4">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex flex-column flex-sm-row flex-md-column flex-lg-row justify-content-between align-items-start align-items-sm-center align-items-md-start align-items-lg-center gap-2 mb-4">
                             <h5 class="fw-bold mb-0">Rincian Penyewaan</h5>
                             @if($order->payment_status === 'unpaid')
-                                <span class="badge bg-primary px-3 py-2 rounded-2">Menunggu Upload DP (30%)</span>
+                                <span class="badge bg-primary px-3 py-2 rounded-2 d-inline-flex align-items-center text-wrap text-start">Menunggu Upload DP (30%)</span>
                             @elseif($order->payment_status === 'dp_uploaded')
-                                <span class="badge bg-info text-dark px-3 py-2 rounded-2"><i class="bi bi-hourglass-split me-1"></i>Menunggu Verifikasi DP</span>
+                                <span class="badge bg-info text-dark px-3 py-2 rounded-2 d-inline-flex align-items-center text-wrap text-start"><i class="bi bi-hourglass-split me-1"></i>Menunggu Verifikasi DP</span>
                             @elseif($order->payment_status === 'dp_rejected')
-                                <span class="badge bg-danger px-3 py-2 rounded-2"><i class="bi bi-x-circle me-1"></i>Bukti DP Ditolak</span>
+                                <span class="badge bg-danger px-3 py-2 rounded-2 d-inline-flex align-items-center text-wrap text-start"><i class="bi bi-x-circle me-1"></i>Bukti DP Ditolak</span>
                             @elseif($order->payment_status === 'partially_paid')
-                                <span class="badge bg-info text-dark px-3 py-2 rounded-2">DP Lunas (Bayar Sisa)</span>
+                                <span class="badge bg-info text-dark px-3 py-2 rounded-2 d-inline-flex align-items-center text-wrap text-start">DP Lunas (Bayar Sisa)</span>
                             @elseif($order->payment_status === 'rest_uploaded')
-                                <span class="badge bg-info text-dark px-3 py-2 rounded-2"><i class="bi bi-hourglass-split me-1"></i>Menunggu Verifikasi Pelunasan</span>
+                                <span class="badge bg-info text-dark px-3 py-2 rounded-2 d-inline-flex align-items-center text-wrap text-start"><i class="bi bi-hourglass-split me-1"></i>Menunggu Verifikasi Pelunasan</span>
                             @elseif($order->payment_status === 'rest_rejected')
-                                <span class="badge bg-danger px-3 py-2 rounded-2"><i class="bi bi-x-circle me-1"></i>Bukti Pelunasan Ditolak</span>
+                                <span class="badge bg-danger px-3 py-2 rounded-2 d-inline-flex align-items-center text-wrap text-start"><i class="bi bi-x-circle me-1"></i>Bukti Pelunasan Ditolak</span>
                             @else
-                                <span class="badge bg-success px-3 py-2 rounded-2"><i class="bi bi-check-circle me-1"></i>Lunas</span>
+                                <span class="badge bg-success px-3 py-2 rounded-2 d-inline-flex align-items-center text-wrap text-start"><i class="bi bi-check-circle me-1"></i>Lunas</span>
                             @endif
                         </div>
 
                         <ul class="list-group list-group-flush mb-4">
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
                                 <span class="text-muted">ID Penyewaan</span>
                                 <span class="fw-bold">#ORD-{{ str_pad($order->id, 4, '0', STR_PAD_LEFT) }}</span>
                             </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
                                 <span class="text-muted">Tanggal Penyewaan</span>
                                 <span class="fw-bold local-datetime" data-utc="{{ $order->created_at->toIso8601String() }}">{{ $order->created_at->format('d M Y, H:i') }}</span>
                             </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
                                 <span class="text-muted">Mobil</span>
-                                <span class="fw-bold">{{ $order->car->name }}</span>
+                                <span class="fw-bold text-end">{{ $order->car->name }}</span>
                             </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
                                 <span class="text-muted">Jenis Layanan</span>
                                 <span class="fw-bold text-primary">{{ $order->service_type == 'dengan_sopir' ? 'Dengan Sopir' : 'Lepas Kunci' }}</span>
                             </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
                                 <span class="text-muted">Periode Sewa</span>
                                 <div class="text-end">
                                     <span class="fw-bold d-block">{{ \Carbon\Carbon::parse($order->start_date)->format('d M Y') }}</span>
@@ -124,7 +124,7 @@
                                     <span class="fw-bold d-block">{{ \Carbon\Carbon::parse($order->end_date)->format('d M Y') }}</span>
                                 </div>
                             </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
                                 <span class="text-muted">Total Harga Keseluruhan</span>
                                 <span class="fw-bold">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
                             </li>
@@ -144,8 +144,8 @@
                         {{-- Alasan penolakan bukti --}}
                         @if($order->payment_rejected_reason && in_array($order->payment_status, ['dp_rejected', 'rest_rejected']))
                         <div class="alert alert-danger border-0 bg-danger bg-opacity-10 d-flex align-items-start mb-4 rounded-3 alert-permanent">
-                            <i class="bi bi-exclamation-triangle-fill fs-4 text-danger me-3 mt-1"></i>
-                            <div>
+                            <i class="bi bi-exclamation-triangle-fill fs-4 text-danger me-3 mt-1 flex-shrink-0"></i>
+                            <div class="text-break">
                                 <strong class="d-block mb-1">Bukti Transfer Ditolak</strong>
                                 <span>{{ $order->payment_rejected_reason }}</span>
                                 <br><small class="text-muted">Silakan upload ulang bukti transfer yang benar.</small>
@@ -200,7 +200,7 @@
                             <div id="preview-container" class="mb-3 text-center d-none">
                                 <img id="preview-image" src="" alt="Preview" class="img-fluid rounded shadow-sm" style="max-height: 200px;">
                             </div>
-                            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 shadow-sm fw-bold">
+                            <button type="submit" class="btn btn-primary py-2 px-3 w-100 rounded-3 shadow-sm fw-bold">
                                 <i class="bi bi-cloud-upload me-2"></i> Upload Bukti Transfer DP
                             </button>
                         </form>
@@ -219,7 +219,7 @@
                             <div id="preview-container" class="mb-3 text-center d-none">
                                 <img id="preview-image" src="" alt="Preview" class="img-fluid rounded shadow-sm" style="max-height: 200px;">
                             </div>
-                            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 shadow-sm fw-bold">
+                            <button type="submit" class="btn btn-primary py-2 px-3 w-100 rounded-3 shadow-sm fw-bold">
                                 <i class="bi bi-cloud-upload me-2"></i> Upload Bukti Transfer Pelunasan
                             </button>
                         </form>

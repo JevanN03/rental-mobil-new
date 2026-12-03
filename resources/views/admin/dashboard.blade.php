@@ -3,9 +3,9 @@
 @section('title', 'Beranda Admin')
 
 @section('content')
-<div class="container-fluid">
-    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-        <h1 class="h2">Beranda Admin</h1>
+<div class="container-fluid px-0">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-1 pt-md-3 pb-2 mb-3 border-bottom">
+        <h1 class="h3 mb-0">Beranda Admin</h1>
     </div>
 
     <!-- Kartu ringkasan statistik. -->
@@ -145,11 +145,11 @@
                 </p>
             </div>
             <div>
-                <form method="GET" action="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2">
+                <form method="GET" action="{{ route('admin.dashboard') }}" class="d-flex flex-wrap align-items-center gap-2">
                     <label for="chart_month" class="form-label mb-0 fw-bold small text-muted text-nowrap">
                         <i class="bi bi-calendar-month me-1"></i> Pilih Bulan:
                     </label>
-                    <input type="month" id="chart_month" name="chart_month" class="form-control form-control-sm" value="{{ $selectedMonth }}" onchange="this.form.submit()">
+                    <input type="month" id="chart_month" name="chart_month" class="form-control form-control-sm w-auto" value="{{ $selectedMonth }}" onchange="this.form.submit()">
                 </form>
             </div>
         </div>
@@ -234,7 +234,7 @@
                     <div class="row">
                         @forelse($carsStatus as $carItem)
                         <div class="col-md-6 col-lg-6 col-xl-4 mb-3">
-                            <div class="p-3 border rounded shadow-sm d-flex justify-content-between align-items-center">
+                            <div class="p-3 border rounded shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-2">
                                 <div>
                                     <div class="fw-bold text-dark">{{ $carItem->name }}</div>
                                     <small class="text-muted">{{ $carItem->plate_number }}</small>

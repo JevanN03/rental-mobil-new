@@ -57,16 +57,16 @@
                     <!-- Data penyewa -->
                     <div class="card border border-light-subtle shadow-sm rounded-3 mb-4 bg-white">
                         <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 mb-4">
                                 <div>
                                     <h5 class="fw-bold mb-0"><i class="bi bi-person-fill text-primary me-2"></i>Data Penyewa</h5>
                                     <p class="small mb-0 mt-1" style="color: #6c757d;">Pastikan data sudah sesuai dengan kartu identitas</p>
                                 </div>
                                 @if(!isset($extendOrder))
-                                <div>
-                                    <button type="button" id="btnEditData" class="btn btn-sm btn-primary rounded-3 px-3"><i class="bi bi-pencil-square me-1"></i> Edit Data</button>
-                                    <button type="button" id="btnBatalEdit" class="btn btn-sm btn-secondary text-white rounded-3 px-3 d-none"><i class="bi bi-x-lg me-1"></i> Batal</button>
-                                    <button type="button" id="btnSelesaiEdit" class="btn btn-sm btn-primary rounded-3 px-3 d-none"><i class="bi bi-check-lg me-1"></i> Selesai</button>
+                                <div class="d-flex flex-wrap gap-2 flex-shrink-0 mt-1 mt-md-0">
+                                    <button type="button" id="btnEditData" class="btn btn-sm btn-primary rounded-3 px-3 text-nowrap"><i class="bi bi-pencil-square me-1"></i> Edit Data</button>
+                                    <button type="button" id="btnBatalEdit" class="btn btn-sm btn-secondary text-white rounded-3 px-3 text-nowrap d-none"><i class="bi bi-x-lg me-1"></i> Batal</button>
+                                    <button type="button" id="btnSelesaiEdit" class="btn btn-sm btn-primary rounded-3 px-3 text-nowrap d-none"><i class="bi bi-check-lg me-1"></i> Selesai</button>
                                 </div>
                                 @endif
                             </div>
@@ -123,36 +123,36 @@
                             <div class="row g-3 mb-4">
                                 <!-- Spesifikasi kendaraan -->
                                 <div class="col-6 col-md-3">
-                                    <div class="d-flex align-items-center p-3 border border-light-subtle rounded-3 bg-light bg-opacity-50">
-                                        <i class="bi bi-palette text-primary fs-4 me-3"></i>
-                                        <div>
+                                    <div class="d-flex align-items-center p-2 p-sm-3 h-100 border border-light-subtle rounded-3 bg-light bg-opacity-50">
+                                        <i class="bi bi-palette text-primary fs-4 me-2 me-sm-3 flex-shrink-0"></i>
+                                        <div class="overflow-hidden">
                                             <small class="d-block text-muted fw-semibold" style="font-size: 0.75rem;">Warna</small>
-                                            <span class="fw-bold text-dark">{{ $car->color }}</span>
+                                            <span class="fw-bold text-dark text-break">{{ $car->color }}</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-6 col-md-3">
-                                    <div class="d-flex align-items-center p-3 border border-light-subtle rounded-3 bg-light bg-opacity-50">
-                                        <i class="bi bi-gear text-primary fs-4 me-3"></i>
-                                        <div>
+                                    <div class="d-flex align-items-center p-2 p-sm-3 h-100 border border-light-subtle rounded-3 bg-light bg-opacity-50">
+                                        <i class="bi bi-gear text-primary fs-4 me-2 me-sm-3 flex-shrink-0"></i>
+                                        <div class="overflow-hidden">
                                             <small class="d-block text-muted fw-semibold" style="font-size: 0.75rem;">Transmisi</small>
                                             <span class="fw-bold text-dark">{{ strtoupper($car->transmission) }}</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-6 col-md-3">
-                                    <div class="d-flex align-items-center p-3 border border-light-subtle rounded-3 bg-light bg-opacity-50">
-                                        <i class="bi bi-fuel-pump text-primary fs-4 me-3"></i>
-                                        <div>
+                                    <div class="d-flex align-items-center p-2 p-sm-3 h-100 border border-light-subtle rounded-3 bg-light bg-opacity-50">
+                                        <i class="bi bi-fuel-pump text-primary fs-4 me-2 me-sm-3 flex-shrink-0"></i>
+                                        <div class="overflow-hidden">
                                             <small class="d-block text-muted fw-semibold" style="font-size: 0.75rem;">Bahan Bakar</small>
                                             <span class="fw-bold text-dark">{{ ucfirst($car->fuel_type) }}</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-6 col-md-3">
-                                    <div class="d-flex align-items-center p-3 border border-light-subtle rounded-3 bg-light bg-opacity-50">
-                                        <i class="bi bi-people text-primary fs-4 me-3"></i>
-                                        <div>
+                                    <div class="d-flex align-items-center p-2 p-sm-3 h-100 border border-light-subtle rounded-3 bg-light bg-opacity-50">
+                                        <i class="bi bi-people text-primary fs-4 me-2 me-sm-3 flex-shrink-0"></i>
+                                        <div class="overflow-hidden">
                                             <small class="d-block text-muted fw-semibold" style="font-size: 0.75rem;">Kapasitas</small>
                                             <span class="fw-bold text-dark">{{ $car->capacity }} Kursi</span>
                                         </div>
@@ -450,7 +450,7 @@
                                 </div>
                             </div>
 
-                            <div class="bg-primary bg-opacity-10 rounded-3 p-3 mt-4 d-flex align-items-center justify-content-between">
+                            <div class="bg-primary bg-opacity-10 rounded-3 p-3 mt-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
                                 <span class="fw-semibold text-primary"><i class="bi bi-hourglass-split me-2"></i>Total Durasi:</span>
                                 <span class="fw-bold fs-5 text-primary" id="durationDisplay">-</span>
                             </div>
@@ -569,7 +569,7 @@
                             <hr>
 
                             <div class="bg-success bg-opacity-10 rounded-3 p-3 mb-3">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-1">
                                     <div>
                                         <span class="fw-bold text-success"><i class="bi bi-wallet2 me-1"></i> Wajib Bayar (DP 30%)</span>
                                     </div>

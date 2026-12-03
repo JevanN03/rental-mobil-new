@@ -5,9 +5,9 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h1 class="h3 mb-0 text-gray-800">Edit Kondisi Awal Mobil</h1>
-            <a href="{{ route('admin.car-conditions.show', $car_condition->id) }}" class="btn btn-secondary"><i class="bi bi-arrow-left me-1"></i> Kembali</a>
+            <a href="{{ route('admin.car-conditions.show', $car_condition->id) }}" class="btn btn-secondary text-nowrap"><i class="bi bi-arrow-left me-1"></i> Kembali</a>
         </div>
 
         @if ($errors->any())
@@ -69,7 +69,7 @@
                                     <h6 class="fw-bold small text-muted mb-3"><i class="bi bi-images me-1"></i> Foto {{ $catData['label'] }} yang Sudah Ada</h6>
                                     <div class="row g-3 mb-4">
                                         @foreach($existingPhotos as $photo)
-                                        <div class="col-md-4 col-6 photo-item" id="photo-card-{{ $photo->id }}">
+                                        <div class="col-12 col-sm-6 col-md-4 photo-item" id="photo-card-{{ $photo->id }}">
                                             <div class="card h-100 shadow-sm border">
                                                 <a href="{{ route('car-condition-photo.show', $photo->id) }}" target="_blank">
                                                     <img src="{{ route('car-condition-photo.show', $photo->id) }}" class="card-img-top" alt="{{ $photo->caption ?? 'Foto' }}" style="height: 140px; object-fit: cover;">

@@ -130,7 +130,7 @@
     </div>
 
     <!-- Ajakan untuk melakukan pemesanan -->
-    <div class="bg-primary rounded-3 p-5 text-center text-white shadow-sm">
+    <div class="bg-primary rounded-3 p-4 p-md-5 text-center text-white shadow-sm">
         <h3 class="fw-bold mb-3">Setuju dengan Syarat Kami?</h3>
         <p class="mb-4 text-white-50">Segera sewa mobil impian Anda dan nikmati perjalanan aman di Bali.</p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">

@@ -17,9 +17,26 @@ body {
 }
 
 .admin-sidebar {
-    min-height: calc(100vh - 56px);
     background-color: white;
     box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+@media (min-width: 768px) {
+    .admin-sidebar {
+        min-height: calc(100vh - 56px);
+    }
+
+    .border-end-md {
+        border-right: 1px solid #e2e8f0 !important;
+    }
+
+    .border-start-md {
+        border-left: 1px solid #e2e8f0 !important;
+    }
+
+    .border-md-bottom-0 {
+        border-bottom: 0 !important;
+    }
 }
 
 .admin-sidebar .nav-link {
