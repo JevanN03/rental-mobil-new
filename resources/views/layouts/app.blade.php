@@ -154,11 +154,11 @@
                     <h5 class="text-white mb-3">Hubungi Kami</h5>
                     <ul class="list-unstyled text-light opacity-75">
                         <li class="mb-2"><i class="bi bi-geo-alt me-2"></i> Jl. Kusuma Bangsa No. 53 X, Denpasar, Bali</li>
-                        <li class="mb-2"><i class="bi bi-telephone me-2"></i> +6281339364877</li>
+                        <li class="mb-2"><i class="bi bi-telephone me-2"></i> +6281246916677</li>
                         <li class="mb-2"><i class="bi bi-envelope me-2"></i> balisentosarentcar@gmail.com</li>
                     </ul>
                     <div class="mt-3">
-                        <a href="https://wa.me/6281339364877" target="_blank" class="btn btn-success btn-sm"><i class="bi bi-whatsapp"></i> Chat via WhatsApp</a>
+                        <a href="https://wa.me/6281246916677" target="_blank" class="btn btn-success btn-sm"><i class="bi bi-whatsapp"></i> Chat via WhatsApp</a>
                     </div>
                 </div>
             </div>

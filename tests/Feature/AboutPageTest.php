@@ -18,6 +18,8 @@ class AboutPageTest extends TestCase
         $response->assertSee('Bali Sentosa Rent Car');
         $response->assertSee('Hubungi Kami');
         $response->assertSee('+6281246916677');
+        $response->assertSee('https://wa.me/6281246916677', false);
+        $response->assertDontSee('81339364877');
     }
 
     /**

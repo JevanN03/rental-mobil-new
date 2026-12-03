@@ -379,7 +379,7 @@
                         <div class="d-flex align-items-start">
                             <i class="bi bi-exclamation-triangle-fill me-2 fs-5 text-warning"></i>
                             <div class="small">
-                                Penyewaan ini telah dibatalkan oleh pihak <strong>Bali Sentosa Rent Car</strong>. Jika Anda ingin mengetahui informasi lebih lanjut mengenai pembatalan penyewaan atau pengembalian dana. Mohon hubungi admin melalui <strong>Email: balisentosarentcar@gmail.com</strong> atau <strong>WhatsApp: +62 813-3936-4877</strong>.
+                                Penyewaan ini telah dibatalkan oleh pihak <strong>Bali Sentosa Rent Car</strong>. Jika Anda ingin mengetahui informasi lebih lanjut mengenai pembatalan penyewaan atau pengembalian dana. Mohon hubungi admin melalui <strong>Email: balisentosarentcar@gmail.com</strong> atau <strong>WhatsApp: +6281246916677</strong>.
                             </div>
                         </div>
                     </div>

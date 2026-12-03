@@ -66,7 +66,7 @@
                         📧 <strong>Email:</strong> <a href="mailto:balisentosarentcar@gmail.com" style="color: #2563eb; text-decoration: none; font-weight: 600;">balisentosarentcar@gmail.com</a>
                     </p>
                     <p style="margin: 0; font-size: 13px; color: #1f2937;">
-                        💬 <strong>WhatsApp:</strong> <a href="https://wa.me/6281339364877" style="color: #2563eb; text-decoration: none; font-weight: 600;">+62 813-3936-4877</a>
+                        💬 <strong>WhatsApp:</strong> <a href="https://wa.me/6281246916677" style="color: #2563eb; text-decoration: none; font-weight: 600;">+6281246916677</a>
                     </p>
                 </div>
             </div>
@@ -98,7 +98,7 @@
                         📧 <strong>Email:</strong> <a href="mailto:balisentosarentcar@gmail.com" style="color: #2563eb; text-decoration: none; font-weight: 600;">balisentosarentcar@gmail.com</a>
                     </p>
                     <p style="margin: 0; font-size: 13px; color: #1f2937;">
-                        💬 <strong>WhatsApp:</strong> <a href="https://wa.me/6281339364877" style="color: #2563eb; text-decoration: none; font-weight: 600;">+62 813-3936-4877</a>
+                        💬 <strong>WhatsApp:</strong> <a href="https://wa.me/6281246916677" style="color: #2563eb; text-decoration: none; font-weight: 600;">+6281246916677</a>
                     </p>
                 </div>
             </div>
