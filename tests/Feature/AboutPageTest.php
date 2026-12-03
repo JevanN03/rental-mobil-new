@@ -20,6 +20,8 @@ class AboutPageTest extends TestCase
         $response->assertSee('+6281246916677');
         $response->assertSee('https://wa.me/6281246916677', false);
         $response->assertDontSee('81339364877');
+        $response->assertSee('07:00 - 21:00 WITA');
+        $response->assertDontSee('07:00 - 22:00 WITA');
     }
 
     /**

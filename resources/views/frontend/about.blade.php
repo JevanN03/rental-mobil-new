@@ -98,7 +98,7 @@
                         <i class="bi bi-clock fs-3"></i>
                     </div>
                     <h6 class="fw-bold mb-2">Jam Operasional</h6>
-                    <p class="text-muted mb-0 small">Senin - Minggu<br>07:00 - 22:00 WITA</p>
+                    <p class="text-muted mb-0 small">Senin - Minggu<br>07:00 - 21:00 WITA</p>
                 </div>
             </div>
         </div>
