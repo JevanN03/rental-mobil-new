@@ -391,7 +391,7 @@
                                 <div class="text-danger small mt-1"><i class="bi bi-exclamation-circle me-1"></i>{{ $message }}</div>
                             @enderror
                             
-                            <div id="sopirRentTypeNote" class="alert alert-warning py-2 px-3 mt-n3 mb-4 rounded-3 d-none small">
+                            <div id="sopirRentTypeNote" class="alert alert-warning alert-permanent py-2 px-3 mt-n3 mb-4 rounded-3 d-none small">
                                 <i class="bi bi-info-circle-fill me-1"></i> Opsi sewa per jam tidak tersedia untuk layanan dengan sopir.
                             </div>
 
@@ -474,7 +474,7 @@
                             </div>
                             @endif
                             @elseif(isset($prefill) && $prefill->identity_doc_path)
-                            <div class="alert alert-info mt-0 mb-3" role="alert">
+                            <div class="alert alert-info alert-permanent mt-0 mb-3" role="alert">
                                 <i class="bi bi-check-circle-fill me-2"></i> Dokumen identitas sudah ada dari penyewaan sebelumnya (#ORD-{{ str_pad($prefill->id, 4, '0', STR_PAD_LEFT) }}). Unggah ulang jika ingin mengganti.
                             </div>
                             <input type="file" name="identity_doc" id="identity_doc" class="form-control @error('identity_doc') is-invalid @enderror" accept="image/jpeg,image/png,image/jpg">
