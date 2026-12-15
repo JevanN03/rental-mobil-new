@@ -24,7 +24,7 @@
             <div class="card border border-light-subtle shadow-sm rounded-3 overflow-hidden bg-white">
                 <div class="row g-0">
                     {{-- Panel petunjuk pembayaran --}}
-                    <div class="col-md-5 bg-light p-4 d-flex flex-column justify-content-between border-bottom border-md-bottom-0 border-end-md">
+                    <div class="col-md-5 bg-light p-4 d-flex flex-column justify-content-start border-bottom border-md-bottom-0 border-end-md">
                         <div class="text-center">
                             <i class="bi bi-bank text-primary mb-3" style="font-size: 4rem;"></i>
                             <h4 class="fw-bold" style="color: var(--bs-primary);">Transfer Bank</h4>
@@ -59,23 +59,6 @@
                             @endif
                         </div>
                         @endif
-
-                        <div class="mt-3">
-                            @if(!$order->payment_proof_dp && !$order->payment_proof_rest && in_array($order->payment_status, ['unpaid', 'dp_rejected']))
-                                @if($order->extended_from_order_id)
-                                    <a href="{{ route('orders.create', ['car_id' => $order->car_id, 'from_order' => $order->id, 'extend_from_id' => $order->extended_from_order_id]) }}" class="btn btn-primary rounded-3 w-100 mb-2">
-                                        <i class="bi bi-clock-history me-2"></i> Kembali ke Formulir Perpanjangan
-                                    </a>
-                                @else
-                                    <a href="{{ route('orders.create', ['car_id' => $order->car_id, 'from_order' => $order->id]) }}" class="btn btn-primary rounded-3 w-100 mb-2">
-                                        <i class="bi bi-clipboard-check me-2"></i> Kembali ke Formulir Penyewaan
-                                    </a>
-                                @endif
-                            @endif
-                            <a href="{{ route('orders.index') }}" class="btn btn-secondary text-white rounded-3 w-100">
-                                <i class="bi bi-arrow-left me-2"></i> Ke Riwayat Penyewaan
-                            </a>
-                        </div>
                     </div>
                     
                     {{-- Panel rincian penyewaan --}}
@@ -234,6 +217,26 @@
                             </div>
                         </div>
                         @endif
+
+                        <hr class="my-4 text-muted opacity-25">
+
+                        {{-- Navigasi kembali --}}
+                        <div>
+                            @if(!$order->payment_proof_dp && !$order->payment_proof_rest && in_array($order->payment_status, ['unpaid', 'dp_rejected']))
+                                @if($order->extended_from_order_id)
+                                    <a href="{{ route('orders.create', ['car_id' => $order->car_id, 'from_order' => $order->id, 'extend_from_id' => $order->extended_from_order_id]) }}" class="btn btn-primary rounded-3 w-100 mb-2">
+                                        <i class="bi bi-clock-history me-2"></i> Kembali ke Formulir Perpanjangan
+                                    </a>
+                                @else
+                                    <a href="{{ route('orders.create', ['car_id' => $order->car_id, 'from_order' => $order->id]) }}" class="btn btn-primary rounded-3 w-100 mb-2">
+                                        <i class="bi bi-clipboard-check me-2"></i> Kembali ke Formulir Penyewaan
+                                    </a>
+                                @endif
+                            @endif
+                            <a href="{{ route('orders.index') }}" class="btn btn-secondary text-white rounded-3 w-100">
+                                <i class="bi bi-arrow-left me-2"></i> Ke Riwayat Penyewaan
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
