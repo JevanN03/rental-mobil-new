@@ -27,12 +27,12 @@
                             <option value="">-- Pilih Penyewaan --</option>
                             @foreach ($orders as $order)
                                 <option value="{{ $order->id }}" data-total-price="{{ $order->total_price }}" {{ old('order_id') == $order->id ? 'selected' : '' }}>
-                                    #ORD-{{ str_pad($order->id, 4, '0', STR_PAD_LEFT) }} — {{ $order->user->name ?? 'N/A' }} — {{ $order->car->name ?? 'N/A' }} (Rp {{ number_format($order->total_price, 0, ',', '.') }})
+                                    #ORD-{{ str_pad($order->id, 4, '0', STR_PAD_LEFT) }} — {{ $order->user->name ?? 'N/A' }} — {{ $order->car->name ?? 'N/A' }} — Selesai: {{ $order->end_date ? $order->end_date->format('d M Y, H:i') : '-' }} (Rp {{ number_format($order->total_price, 0, ',', '.') }})
                                 </option>
                             @endforeach
                         </select>
                         @error('order_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                        <div class="form-text">Memilih transaksi sewa yang bersangkutan.</div>
+                        <div class="form-text">Hanya menampilkan transaksi penyewaan yang telah berstatus Selesai.</div>
                     </div>
 
                     <div class="row">

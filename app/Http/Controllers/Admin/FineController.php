@@ -8,6 +8,7 @@ use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 use App\Mail\FineCreatedMail;
 use App\Mail\FineUpdatedMail;
@@ -44,7 +45,10 @@ class FineController extends Controller
      */
     public function create()
     {
-        $orders = Order::with('user', 'car')->latest()->get();
+        $orders = Order::with('user', 'car')
+            ->where('status', 'completed')
+            ->latest()
+            ->get();
         return view('admin.fines.create', compact('orders'));
     }
 
@@ -54,7 +58,10 @@ class FineController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'order_id' => 'required|exists:orders,id',
+            'order_id' => [
+                'required',
+                Rule::exists('orders', 'id')->where('status', 'completed'),
+            ],
             'type' => 'required|in:keterlambatan,kerusakan,kebersihan,kelengkapan',
             'delay_hours' => 'required_if:type,keterlambatan|nullable|integer|min:1',
             'amount' => 'required|numeric|min:0',
@@ -103,7 +110,13 @@ class FineController extends Controller
      */
     public function edit(Fine $fine)
     {
-        $orders = Order::with('user', 'car')->latest()->get();
+        $orders = Order::with('user', 'car')
+            ->where(function ($query) use ($fine) {
+                $query->where('status', 'completed')
+                    ->orWhere('id', $fine->order_id);
+            })
+            ->latest()
+            ->get();
         return view('admin.fines.edit', compact('fine', 'orders'));
     }
 
@@ -113,7 +126,13 @@ class FineController extends Controller
     public function update(Request $request, Fine $fine)
     {
         $validated = $request->validate([
-            'order_id' => 'required|exists:orders,id',
+            'order_id' => [
+                'required',
+                Rule::exists('orders', 'id')->where(function ($query) use ($fine) {
+                    $query->where('status', 'completed')
+                        ->orWhere('id', $fine->order_id);
+                }),
+            ],
             'type' => 'required|in:keterlambatan,kerusakan,kebersihan,kelengkapan',
             'delay_hours' => 'required_if:type,keterlambatan|nullable|integer|min:1',
             'amount' => 'required|numeric|min:0',
@@ -163,6 +182,7 @@ class FineController extends Controller
     private function proofImageMessages(): array
     {
         return [
+            'order_id.exists' => 'Penyewaan yang dipilih harus berstatus selesai.',
             'proof_image.required_if' => 'Foto bukti wajib diunggah untuk denda kerusakan, kebersihan, atau kelengkapan.',
             'proof_image.image' => 'Foto bukti denda harus berupa gambar.',
             'proof_image.mimes' => 'Format foto bukti denda harus JPG, JPEG, PNG, atau WEBP.',

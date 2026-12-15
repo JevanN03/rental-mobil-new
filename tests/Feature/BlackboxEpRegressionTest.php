@@ -213,7 +213,7 @@ class BlackboxEpRegressionTest extends TestCase
 
     public function test_late_fine_is_calculated_on_both_create_and_update(): void
     {
-        $data = ['order_id' => $this->order()->id, 'type' => 'keterlambatan', 'delay_hours' => 2, 'amount' => 1, 'description' => 'Terlambat', 'status' => 'unpaid'];
+        $data = ['order_id' => $this->order(['status' => 'completed'])->id, 'type' => 'keterlambatan', 'delay_hours' => 2, 'amount' => 1, 'description' => 'Terlambat', 'status' => 'unpaid'];
         $this->actingAs($this->admin)->post('/admin/fines', $data)->assertRedirect()->assertSessionHasNoErrors();
         $fine = Fine::firstOrFail();
         $this->assertEquals(60000, $fine->amount);
