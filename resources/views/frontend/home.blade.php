@@ -232,7 +232,7 @@
                 </h2>
                 <div id="faqCollapse2" class="accordion-collapse collapse bg-white" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
                     <div class="accordion-body px-4 pb-4 pt-0 text-muted" style="line-height: 1.6;">
-                        Pembayaran dilakukan melalui transfer bank (BNI) dengan sistem dua tahap. Pertama, Anda membayar <strong>DP sebesar 30%</strong> dari total biaya sewa, pembayaran DP dilakukan maksimal <strong>1 jam</strong> setelah membuat penyewaan, lalu mengunggah bukti transfer melalui website. Setelah DP diverifikasi oleh admin, sisa pembayaran 70% bisa dilunasi via transfer bank sebelum waktu penyewaan atau tunai pada saat pengambilan mobil (sewa lepas kunci) dan juga bisa melalui sopir yang sedang bertugas (sewa dengan sopir).
+                        Pembayaran dilakukan melalui transfer bank (BRI) dengan sistem dua tahap. Pertama, Anda membayar <strong>DP sebesar 30%</strong> dari total biaya sewa, pembayaran DP dilakukan maksimal <strong>1 jam</strong> setelah membuat penyewaan, lalu mengunggah bukti transfer melalui website. Setelah DP diverifikasi oleh admin, sisa pembayaran 70% bisa dilunasi via transfer bank sebelum waktu penyewaan atau tunai pada saat pengambilan mobil (sewa lepas kunci) dan juga bisa melalui sopir yang sedang bertugas (sewa dengan sopir).
                     </div>
                 </div>
             </div>
